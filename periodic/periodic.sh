@@ -84,14 +84,14 @@ do
                 then
                     output=TRUE
                     processed=$(($processed + 1))
-                    result=(`/usr/bin/stat -f '%Su %Ul' "$file"`)
+                    result=(`/usr/bin/stat -f '%u %Ul' "$file"`)
                     user=${result[0]}
                     hardlinks=${result[1]}
                     if [ $hardlinks -ne 1 ] ; then
                         skippedlist+=("$file")
                         continue
                     fi
-                    /usr/bin/sudo --non-interactive --user $user -- "$file" </dev/null >$tmp_output 2>&1
+                    /usr/bin/sudo -n -u $user -- "$file" </dev/null >$tmp_output 2>&1
                     rc=$?
                     if [ -s $tmp_output ]
                     then
